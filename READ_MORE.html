@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamers-Main | The Ultimate AI-Powered Gaming Platform</title>
+    <style>
+        :root {
+            --primary: #6e48aa;
+            --secondary: #9d50bb;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --accent: #ff6b6b;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--light);
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            background-color: #ff5252;
+        }
+        
+        section {
+            padding: 60px 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary);
+            font-size: 2.5rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .how-it-works {
+            background-color: var(--dark);
+            color: white;
+        }
+        
+        .how-it-works .section-title {
+            color: white;
+        }
+        
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 30px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            line-height: 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .testimonials {
+            background-color: #f1f1f1;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .marketplace-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .marketplace-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .marketplace-item:hover {
+            transform: scale(1.03);
+        }
+        
+        .item-image {
+            height: 200px;
+            background-color: #eee;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .item-info {
+            padding: 20px;
+        }
+        
+        .item-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .social-links {
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            color: white;
+            margin: 0 10px;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: var(--accent);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Gamers-Main</h1>
+            <p class="tagline">The Future of Competitive Gaming Powered by AI</p>
+            <a href="#" class="cta-button">Join Now - It's Free</a>
+        </div>
+    </header>
+    
+    <section id="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose Gamers-Main?</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="feature-title">AI-Powered Matchmaking</h3>
+                    <p>Our advanced algorithms analyze skill levels, play styles, and preferences to create perfectly balanced matches. Say goodbye to unfair games and hello to competitive, thrilling gameplay every time.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Uncompromising Security</h3>
+                    <p>24/7 AI monitoring detects and prevents cheating, fraud, and toxic behavior. Our systems learn and adapt to new threats faster than any human moderation team could.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3 class="feature-title">Seamless Wallet Integration</h3>
+                    <p>Instant deposits, withdrawals, and in-platform transactions with our smart wallet system. AI optimizes payment routes for the fastest processing and lowest fees.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3 class="feature-title">Personalized Marketplace</h3>
+                    <p>Our AI recommends gear tailored to your play style - from ergonomic controllers to performance-optimized PC components. Get equipment that actually improves your game.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="feature-title">Performance Analytics</h3>
+                    <p>Deep insights into your gameplay with actionable recommendations. Track your progress, identify weaknesses, and get personalized training plans to level up your skills.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="feature-title">Team Formation Assistant</h3>
+                    <p>Finding the perfect teammates has never been easier. Our compatibility matching considers skills, personality, availability, and communication styles for optimal team chemistry.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How Gamers-Main Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Create Your Profile</h3>
+                    <p>Set up your gaming profile with your preferred games, skill level, and availability. Our AI will analyze your play style to make perfect matches.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Find Matches or Teammates</h3>
+                    <p>Browse upcoming tournaments, join skill-matched lobbies, or find compatible teammates with our intelligent search system.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Customize Your Experience</h3>
+                    <p>Adjust match parameters, set wager amounts, or specify preferred play times. Our AI handles the complex logistics behind the scenes.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Play & Improve</h3>
+                    <p>Engage in high-quality matches with automated result tracking. Receive post-game analysis and improvement suggestions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="marketplace">
+        <div class="container">
+            <h2 class="section-title">Gamer's Marketplace</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px;">Our AI-powered marketplace recommends gear that matches your gaming style, body measurements, and performance needs.</p>
+            
+            <div class="marketplace-items">
+                <div class="marketplace-item">
+                    <div class="item-image" style="background-image: url('file:///C:/Users/tanma/OneDrive/Desktop/Projects/Gamers_Main-create%20and%20manage%20matches/assets/images/shop-img-1.jpg');"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">Custom Team Jerseys</h4>
+                        <p>Performance fabrics with your team's design, sized perfectly based on body measurements.</p>
+                    </div>
+                </div>
+                
+                <div class="marketplace-item">
+                    <div class="item-image" style="background-image: url('file:///C:/Users/tanma/OneDrive/Desktop/Projects/Gamers_Main-create%20and%20manage%20matches/assets/images/shop-img-2.jpg');"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">Ergonomic Controllers</h4>
+                        <p>AI-matched to your hand size and grip style for maximum comfort and precision.</p>
+                    </div>
+                </div>
+                
+                <div class="marketplace-item">
+                    <div class="item-image" style="background-image: url('file:///C:/Users/tanma/OneDrive/Desktop/Projects/Gamers_Main-create%20and%20manage%20matches/assets/images/shop-img-4.jpg');"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">VR Gaming Sets</h4>
+                        <p>Immersive VR equipment selected based on your play space and motion preferences.</p>
+                    </div>
+                </div>
+                
+                <div class="marketplace-item">
+                    <div class="item-image" style="background-image: url('file:///C:/Users/tanma/OneDrive/Desktop/Projects/Gamers_Main-create%20and%20manage%20matches/assets/images/shop-img-3.jpg');"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">Performance PCs</h4>
+                        <p>Custom-built rigs optimized for your favorite games at your target frame rates.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Gamers Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <p class="testimonial-text">"Since using Gamers-Main, I've found teammates who actually complement my play style. Our team ranking has improved by 40% in just two months!"</p>
+                    <p class="testimonial-author">- Sarah K., Competitive Overwatch Player</p>
+                </div>
+                
+                <div class="testimonial">
+                    <p class="testimonial-text">"The AI matchmaking is incredible. Games are consistently balanced and competitive. I've never had such a high percentage of close, exciting matches."</p>
+                    <p class="testimonial-author">- Miguel T., CS:GO Enthusiast</p>
+                </div>
+                
+                <div class="testimonial">
+                    <p class="testimonial-text">"The gear recommendations are spot on. The controller they suggested has reduced my hand fatigue during long gaming sessions dramatically."</p>
+                    <p class="testimonial-author">- Jason L., Professional Streamer</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="cta">
+        <div class="container" style="text-align: center;">
+            <h2 class="section-title">Ready to Transform Your Gaming Experience?</h2>
+            <p style="max-width: 700px; margin: 0 auto 30px; font-size: 1.2rem;">Join thousands of gamers who are already benefiting from our AI-powered platform. Whether you're a casual player or aspiring pro, Gamers-Main has the tools to take your game to the next level.</p>
+            <a href="#" class="cta-button">Get Started Now</a>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <h3>Gamers-Main</h3>
+            <p>The Intelligent Gaming Platform</p>
+            
+            <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-discord"></i></a>
+                <a href="#"><i class="fab fa-twitch"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            
+            <p>&copy; 2023 Gamers-Main. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

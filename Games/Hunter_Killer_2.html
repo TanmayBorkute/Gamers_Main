@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hunter Killer II | Gamers-Main</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #0f0f1a;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .game-banner {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .game-title {
+            font-size: 2.5rem;
+            margin: 20px 0;
+            color: #ff5555;
+        }
+        .game-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        .room-box {
+            background: #1a1a2e;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .room-id, .room-password {
+            font-weight: bold;
+            color: #ff5555;
+        }
+        .btn {
+            background: #ff5555;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        .btn:hover {
+            opacity: 0.9;
+        }
+        .timer {
+            font-size: 1.5rem;
+            color: #00f0ff;
+        }
+        #paymentModal {
+            display: none;
+            background: #2a2a3a;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Game Banner -->
+        
+
+        <!-- Game Title & Description -->
+        <h1 class="game-title">Hunter Killer II</h1>
+        <p class="game-description">
+            A high-stakes tactical FPS where elite squads battle for dominance. 
+            Pay $25 to enter ranked tournaments with cash prizes. 
+            No second chances—elimination is permanent.
+        </p>
+
+        <!-- Paid Tournament Section -->
+        <div class="room-box">
+            <h2><i class="fas fa-trophy"></i> Premium Tournament</h2>
+            <p>Entry fee: <strong>$25</strong> (Prize pool: $20 per player | Platform fee: $5)</p>
+            
+            <button class="btn" onclick="showPaymentModal()">Pay & Generate Room</button>
+            
+            <!-- Payment Modal -->
+            <div id="paymentModal">
+                <h3>Enter Payment Details</h3>
+                <input type="text" placeholder="Card Number">
+                <input type="text" placeholder="MM/YY" style="width: 30%; display: inline-block;">
+                <input type="text" placeholder="CVV" style="width: 30%; display: inline-block;">
+                <button class="btn" onclick="processPayment()">Pay $25</button>
+            </div>
+
+            <!-- Room Details (Shown after payment) -->
+            <div id="paidRoomDetails" style="display: none;">
+                <p>Your Game ID: <span class="room-id" id="paidGameId">HKII-XXXX</span></p>
+                <p>Password: <span class="room-password" id="paidGamePassword">HK******</span></p>
+                <p><em>Room expires in 1 hour. Refunds available if match fails.</em></p>
+            </div>
+
+            <div class="timer" id="countdown">Next tournament starts in: 10:00</div>
+        </div>
+    </div>
+
+    <script>
+        // Show payment modal
+        function showPaymentModal() {
+            document.getElementById('paymentModal').style.display = 'block';
+        }
+
+        // Simulate payment processing
+        function processPayment() {
+            alert("Processing payment...");
+            setTimeout(() => {
+                document.getElementById('paymentModal').style.display = 'none';
+                generatePaidRoom();
+            }, 1500);
+        }
+
+        // Generate paid room
+        function generatePaidRoom() {
+            const paidId = "HKII-" + Math.floor(Math.random() * 9000 + 1000);
+            const paidPassword = "HK" + Math.floor(Math.random() * 900000 + 100000);
+            
+            document.getElementById('paidGameId').textContent = paidId;
+            document.getElementById('paidGamePassword').textContent = paidPassword;
+            document.getElementById('paidRoomDetails').style.display = 'block';
+
+            // Start match countdown
+            startCountdown(600); // 10 minutes
+        }
+
+        // Countdown timer
+        function startCountdown(seconds) {
+            let timeLeft = seconds;
+            const timer = setInterval(() => {
+                timeLeft--;
+                const mins = Math.floor(timeLeft / 60);
+                const secs = timeLeft % 60;
+                document.getElementById('countdown').textContent = 
+                    `Next tournament starts in: ${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    alert("Tournament starting now!");
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
